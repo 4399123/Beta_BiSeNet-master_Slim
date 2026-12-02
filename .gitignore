@@ -22,3 +22,4 @@ lib/__pycache__/
 timm/scheduler/__pycache__/
 tools/__pycache__/
 
+configs/__pycache__/

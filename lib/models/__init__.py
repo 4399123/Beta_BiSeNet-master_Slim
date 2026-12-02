@@ -97,6 +97,7 @@ from .fastefficientbisenet_fasternet_t0_reparam  import FastEfficientBiSeNet_Fas
 from .fastefficientbisenet_repvit_m0_9_reparam   import FastEfficientBiSeNet_RepVit_M0_9_Reparam
 from .fastefficientbisenet_cpubone_nano_reparam   import FastEfficientBiSeNet_CPUBone_Nano_Reparam
 from .fastefficientbisenet_inceptionnext_atto_sppf  import FastEfficientBiSeNet_InceptionNeXt_Atto_SPPF
+from .fastefficientbisenet_inceptionnext_atto_sppf_s4  import FastEfficientBiSeNet_InceptionNeXt_Atto_SPPF_S4, FastEfficientBiSeNet_InceptionNeXt_Atto_SPPF_S4_PS
 from .fastefficientbisenet_mobilenetv5  import FastEfficientBiSeNet_MobileNetV5
 
 #fastefficientformerseg
@@ -193,6 +194,8 @@ model_factory = {
     'fastefficientbisenet_repvit_m0_9_reparam': FastEfficientBiSeNet_RepVit_M0_9_Reparam,
     'fastefficientbisenet_cpubone_nano_reparam': FastEfficientBiSeNet_CPUBone_Nano_Reparam,
     'fastefficientbisenet_inceptionnext_atto_sppf': FastEfficientBiSeNet_InceptionNeXt_Atto_SPPF,
+    'fastefficientbisenet_inceptionnext_atto_sppf_s4': FastEfficientBiSeNet_InceptionNeXt_Atto_SPPF_S4,
+    'fastefficientbisenet_inceptionnext_atto_sppf_s4_ps': FastEfficientBiSeNet_InceptionNeXt_Atto_SPPF_S4_PS,
     'segformer_qwen3_5_0_8b': SegFormer_Qwen3_5_0_8b,
     'fastefficientbisenet_mobilenetv5': FastEfficientBiSeNet_MobileNetV5,
 }

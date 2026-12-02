@@ -99,9 +99,15 @@ def load_checkpoint(
 
 
 class InceptionNeXt_Atto(nn.Module):
-    def __init__(self):
+    def __init__(self, return_s4=False):
+        """
+        return_s4: False 时输出 (1/8, 1/16, 1/32)，与原行为一致；
+                   True 时额外输出 1/4 特征 (40ch)，返回 (1/4, 1/8, 1/16, 1/32)。
+                   两种模式的权重结构相同，预训练权重均可直接加载。
+        """
         super(InceptionNeXt_Atto, self).__init__()
-        self.out_indices = [1,2,3]
+        self.return_s4 = return_s4
+        self.out_indices = [0, 1, 2, 3] if return_s4 else [1, 2, 3]
         self.selected_feature_extractor = timm.create_model('inception_next_atto.sail_in1k', features_only=True, out_indices=self.out_indices,pretrained=False)
         try:
             load_checkpoint(self.selected_feature_extractor, '../lib/premodels/inceptionnext_atto.pth')
@@ -110,6 +116,9 @@ class InceptionNeXt_Atto(nn.Module):
 
     def forward(self, x):
         x=self.selected_feature_extractor(x)
+        if self.return_s4:
+            feat4, feat8, feat16, feat32 = x  # 1/4, 1/8, 1/16, 1/32
+            return feat4, feat8, feat16, feat32
         feat8 = x[0]  # 1/8
         feat16 = x[1] # 1/16
         feat32 = x[2] # 1/32

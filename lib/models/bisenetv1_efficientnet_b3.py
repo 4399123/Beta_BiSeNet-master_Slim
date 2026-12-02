@@ -289,26 +289,26 @@ class BiSeNetV1_EfficientNet_B3(nn.Module):
         #     mix_type=autocast(enabled=self.use_fp16,dtype=torch.bfloat16)
         # except:
         #     mix_type = autocast(enabled=self.use_fp16)
-        with autocast(enabled=self.use_fp16):
-            H, W = x.size()[2:]
-            feat_cp8, feat_cp16 = self.cp(x)
-            feat_sp = self.sp(x)
-            feat_fuse = self.ffm(feat_sp, feat_cp8)
+        # with autocast(enabled=self.use_fp16):
+        H, W = x.size()[2:]
+        feat_cp8, feat_cp16 = self.cp(x)
+        feat_sp = self.sp(x)
+        feat_fuse = self.ffm(feat_sp, feat_cp8)
 
-            feat_out = self.conv_out(feat_fuse)
-            if self.aux_mode == 'train':
-                feat_out16 = self.conv_out16(feat_cp8)
-                feat_out32 = self.conv_out32(feat_cp16)
-                return feat_out, feat_out16, feat_out32
-            elif self.aux_mode == 'eval':
-                return feat_out,
-            elif self.aux_mode == 'pred':
-                # feat_out = feat_out.argmax(dim=1)
-                feat_out=torch.argmax(feat_out,dim=1)
-                feat_out=torch.tensor(feat_out,dtype=torch.float32)
-                return feat_out
-            else:
-                raise NotImplementedError
+        feat_out = self.conv_out(feat_fuse)
+        if self.aux_mode == 'train':
+            feat_out16 = self.conv_out16(feat_cp8)
+            feat_out32 = self.conv_out32(feat_cp16)
+            return feat_out, feat_out16, feat_out32
+        elif self.aux_mode == 'eval':
+            return feat_out,
+        elif self.aux_mode == 'pred':
+            # feat_out = feat_out.argmax(dim=1)
+            feat_out=torch.argmax(feat_out,dim=1)
+            feat_out=torch.tensor(feat_out,dtype=torch.float32)
+            return feat_out
+        else:
+            raise NotImplementedError
 
     def init_weight(self):
         for ly in self.children():
